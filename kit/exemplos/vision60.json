@@ -9,7 +9,7 @@
   "pecas": [
     {
       "nome": "cauda com jato de água",
-      "funcao_nova": "nadar: na água recolhe as patas e o jato vira o leme, até 3 nós (cerca de 5,5 km/h)",
+      "funcao_nova": "nadar: na água recolhe as patas e o jato vira o leme, até 3 nós (cerca de 5,6 km/h)",
       "peso_kg": 0.9,
       "obs": "0,9 kg sem a bateria",
       "fabricante_diferente": true,

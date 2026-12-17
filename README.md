@@ -17,7 +17,7 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/robo-pela-
 ## O exemplo do kit
 
 O cão robô Vision 60 (apresentado com a cauda de nado em 2022) pesa cerca de 51 kg e anda em terreno difícil.
-Com uma cauda de jato de 0,9 kg sem a bateria, de outro fabricante, ele nada a até 3 nós (cerca de 5,5 km/h):
+Com uma cauda de jato de 0,9 kg sem a bateria, de outro fabricante, ele nada a até 3 nós (cerca de 5,6 km/h):
 na água recolhe as patas e o jato vira o leme. Com um braço nas costas, aparece abrindo porta e mexendo numa caixa;
 o vídeo não diz quem comanda o braço, então a ficha marca "não confirmado". Números conferidos em 16/12/2026 nas
 páginas públicas dos fabricantes (a do robô: https://www.ghostrobotics.io/vision-60).
@@ -31,6 +31,8 @@ Vi um robô num vídeo e quero entender o que ele faz de verdade. Monte a ficha 
 3. PROVA OU PROMESSA: para cada peça, marque "vídeo real mostra", "dado do fabricante" ou "só promessa".
 No fim, liste o que ficou de fora porque não dá para confirmar, e a data em que o robô foi apresentado, se souber.
 Não invente número. Se não souber, escreva "não sei".
+No fim, repita a ficha em JSON, neste modelo (troque os valores; em "prova" use video_real, fabricante ou so_promessa; em "controle" use autonomo, remoto, autonomo_ou_remoto ou nao_confirmado; peso desconhecido = null):
+{"robo": "", "base": {"o_que_faz": "", "peso_kg": null, "fonte": ""}, "pecas": [{"nome": "", "funcao_nova": "", "peso_kg": null, "fabricante_diferente": false, "prova": ["video_real"], "controle": "nao_confirmado", "fonte": ""}], "fora": []}
 O vídeo ou a notícia:
 ```
 

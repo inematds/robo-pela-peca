@@ -17,10 +17,12 @@ Monte a ficha dele em três partes:
    - "só promessa" (alguém disse, mas não vi prova).
 No fim, liste o que ficou de fora porque não dá para confirmar.
 Não invente número. Se não souber, escreva "não sei".
-Se eu pedir, devolva também em JSON no formato do arquivo kit/exemplos/vision60.json do projeto robo-pela-peca.
+No fim, repita a ficha em JSON, neste modelo (troque os valores; em "prova" use video_real, fabricante ou so_promessa;
+em "controle" use autonomo, remoto, autonomo_ou_remoto ou nao_confirmado; peso desconhecido = null):
+{"robo": "", "base": {"o_que_faz": "", "peso_kg": null, "fonte": ""}, "pecas": [{"nome": "", "funcao_nova": "", "peso_kg": null, "fabricante_diferente": false, "prova": ["video_real"], "controle": "nao_confirmado", "fonte": ""}], "fora": []}
 
 O vídeo / a notícia:
 <cole aqui>
 ```
 
-Depois, se quiser conferir pelo programa: salve o JSON e rode `python3 kit/ficha.py sua-ficha.json`.
+Depois, se quiser conferir pelo programa: salve o trecho em JSON num arquivo e rode `python3 kit/ficha.py sua-ficha.json`.

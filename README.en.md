@@ -17,7 +17,7 @@ Full guide with a step-by-step walkthrough at **https://inematds.github.io/robo-
 ## The example in the kit
 
 The Vision 60 robot dog was shown with its swimming tail in 2022. It weighs about 51 kg and can walk over rough terrain.
-With a jet-powered tail from another manufacturer that weighs 0.9 kg without its battery, it can swim at up to 3 knots (about 5.5 km/h).
+With a jet-powered tail from another manufacturer that weighs 0.9 kg without its battery, it can swim at up to 3 knots (about 5.6 km/h).
 In the water, it tucks in its legs and steers with the jet. Footage shows it using a back-mounted arm to open a door and handle a box.
 The video leaves it unclear who controls the arm, so the profile marks it as “unconfirmed”. The figures were checked on 16/12/2026
 against the manufacturers’ public pages. The robot manufacturer’s page is https://www.ghostrobotics.io/vision-60.
@@ -31,6 +31,8 @@ I saw a robot in a video and want to understand what it can actually do. Create 
 3. PROOF OR PROMISE: For each attachment, mark “shown in real footage”, “manufacturer data”, or “just a promise”.
 At the end, list anything you left out because you couldn’t confirm it. Include the date the robot was introduced, if you know it.
 Don’t make up numbers. If you don’t know, write “I don’t know”.
+At the end, repeat the record in JSON using this template (replace the values; for "prova", use video_real, fabricante, or so_promessa; for "controle", use autonomo, remoto, autonomo_ou_remoto, or nao_confirmado; unknown weight = null):
+{"robo": "", "base": {"o_que_faz": "", "peso_kg": null, "fonte": ""}, "pecas": [{"nome": "", "funcao_nova": "", "peso_kg": null, "fabricante_diferente": false, "prova": ["video_real"], "controle": "nao_confirmado", "fonte": ""}], "fora": []}
 Video or news article:
 ```
 

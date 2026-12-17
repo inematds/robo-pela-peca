@@ -17,7 +17,7 @@ Guía completa (página de presentación y paso a paso) en **https://inematds.gi
 ## El ejemplo del kit
 
 El perro robot Vision 60 (presentado con la cola para nadar en 2022) pesa unos 51 kg y camina por terrenos difíciles.
-Con una cola propulsada a chorro de 0,9 kg sin la batería, fabricada por otra empresa, nada a hasta 3 nudos (unos 5,5 km/h).
+Con una cola propulsada a chorro de 0,9 kg sin la batería, fabricada por otra empresa, nada a hasta 3 nudos (unos 5,6 km/h).
 En el agua recoge las patas y el chorro hace de timón. Con un brazo en el lomo, se lo ve abrir una puerta y manipular una caja.
 El video no indica quién controla el brazo, así que la ficha lo marca como «no confirmado». Los datos se verificaron
 el 16/12/2026 en las páginas públicas de los fabricantes (la del robot está en https://www.ghostrobotics.io/vision-60).
@@ -31,6 +31,8 @@ Vi un robot en un video y quiero entender qué hace realmente. Arma su ficha en 
 3. PRUEBA O PROMESA: para cada pieza, marca "un video real lo muestra", "dato del fabricante" o "solo una promesa".
 Al final, enumera lo que quedó fuera porque no se puede confirmar e indica la fecha en que se presentó el robot, si la sabes.
 No inventes cifras. Si no sabes algo, escribe "no sé".
+Al final, repite la ficha en JSON siguiendo este modelo (cambia los valores; en "prova", usa video_real, fabricante o so_promessa; en "controle", usa autonomo, remoto, autonomo_ou_remoto o nao_confirmado; peso desconocido = null):
+{"robo": "", "base": {"o_que_faz": "", "peso_kg": null, "fonte": ""}, "pecas": [{"nome": "", "funcao_nova": "", "peso_kg": null, "fabricante_diferente": false, "prova": ["video_real"], "controle": "nao_confirmado", "fonte": ""}], "fora": []}
 El video o la noticia:
 ```
 

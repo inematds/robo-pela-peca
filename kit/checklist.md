@@ -19,5 +19,5 @@ Use quando um vídeo de robô aparecer no seu celular.
 
 ## Exemplo pronto
 O cão robô Vision 60 (apresentado com a cauda de nado em 2022): base de cerca de 51 kg que anda em terreno difícil;
-uma cauda de 0,9 kg sem a bateria, de outro fabricante, faz ele nadar a até 3 nós (cerca de 5,5 km/h);
+uma cauda de 0,9 kg sem a bateria, de outro fabricante, faz ele nadar a até 3 nós (cerca de 5,6 km/h);
 um braço nas costas aparece abrindo porta, sem confirmar quem comanda. Ficha completa: `kit/exemplos/vision60.json`.
