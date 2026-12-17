@@ -25,4 +25,4 @@ O vídeo / a notícia:
 <cole aqui>
 ```
 
-Depois, se quiser conferir pelo programa: salve o trecho em JSON num arquivo e rode `python3 kit/ficha.py sua-ficha.json`.
+Depois, se quiser conferir pelo programa: copie a parte da resposta que começa em `{` e termina em `}`, salve num arquivo (ex.: `sua-ficha.json`) e rode `python3 kit/ficha.py sua-ficha.json`.
