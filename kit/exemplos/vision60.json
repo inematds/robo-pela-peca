@@ -15,7 +15,7 @@
       "fabricante_diferente": true,
       "prova": ["fabricante", "video_real"],
       "controle": "autonomo_ou_remoto",
-      "fonte": "dados publicados pelo fabricante da cauda, conferidos em 16/12/2026"
+      "fonte": "dados divulgados pela Onyx Industries, fabricante da cauda, conferidos em 16/12/2026"
     },
     {
       "nome": "braço nas costas",

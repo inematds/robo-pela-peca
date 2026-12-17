@@ -19,8 +19,8 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/robo-pela-
 O cão robô Vision 60 (apresentado com a cauda de nado em 2022) pesa cerca de 51 kg e anda em terreno difícil.
 Com uma cauda de jato de 0,9 kg sem a bateria, de outro fabricante, ele nada a até 3 nós (cerca de 5,6 km/h):
 na água recolhe as patas e o jato vira o leme. Com um braço nas costas, aparece abrindo porta e mexendo numa caixa;
-o vídeo não diz quem comanda o braço, então a ficha marca "não confirmado". Números conferidos em 16/12/2026 nas
-páginas públicas dos fabricantes (a do robô: https://www.ghostrobotics.io/vision-60).
+o vídeo não diz quem comanda o braço, então a ficha marca "não confirmado". Números conferidos em 16/12/2026:
+os do robô na página do fabricante (https://www.ghostrobotics.io/vision-60); os da cauda, nos dados que a Onyx Industries divulgou à imprensa.
 
 ## Cole na sua IA
 

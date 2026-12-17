@@ -19,8 +19,8 @@ Full guide with a step-by-step walkthrough at **https://inematds.github.io/robo-
 The Vision 60 robot dog was shown with its swimming tail in 2022. It weighs about 51 kg and can walk over rough terrain.
 With a jet-powered tail from another manufacturer that weighs 0.9 kg without its battery, it can swim at up to 3 knots (about 5.6 km/h).
 In the water, it tucks in its legs and steers with the jet. Footage shows it using a back-mounted arm to open a door and handle a box.
-The video leaves it unclear who controls the arm, so the profile marks it as “unconfirmed”. The figures were checked on 16/12/2026
-against the manufacturers’ public pages. The robot manufacturer’s page is https://www.ghostrobotics.io/vision-60.
+The video leaves it unclear who controls the arm, so the profile marks it as “unconfirmed”. 
+Figures verified on December 16, 2026: the robot’s figures on the manufacturer’s page (https://www.ghostrobotics.io/vision-60) and the tail’s figures in the data Onyx Industries released to the press.
 
 ## Paste into your AI chat
 

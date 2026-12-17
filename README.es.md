@@ -19,8 +19,8 @@ Guía completa (página de presentación y paso a paso) en **https://inematds.gi
 El perro robot Vision 60 (presentado con la cola para nadar en 2022) pesa unos 51 kg y camina por terrenos difíciles.
 Con una cola propulsada a chorro de 0,9 kg sin la batería, fabricada por otra empresa, nada a hasta 3 nudos (unos 5,6 km/h).
 En el agua recoge las patas y el chorro hace de timón. Con un brazo en el lomo, se lo ve abrir una puerta y manipular una caja.
-El video no indica quién controla el brazo, así que la ficha lo marca como «no confirmado». Los datos se verificaron
-el 16/12/2026 en las páginas públicas de los fabricantes (la del robot está en https://www.ghostrobotics.io/vision-60).
+El video no indica quién controla el brazo, así que la ficha lo marca como «no confirmado». 
+Cifras verificadas el 16 de diciembre de 2026: las del robot en la página del fabricante (https://www.ghostrobotics.io/vision-60) y las de la cola en los datos que Onyx Industries difundió a la prensa.
 
 ## Pega esto en tu IA
 
