@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robots by Their Tools — see what a robot does by looking at the tool it carries</title>
+<meta name="description" content="You see a robot in a video and want to know what it can really do. Use three questions, a ready-to-use worksheet, and an AI prompt to tell proof from promises.">
+<meta property="og:title" content="Robots by Their Tools: change the tool, change the job">
+<meta property="og:description" content="See what any robot can do by looking at the tools it can use. Learn to tell proof from promises. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/robo-pela-peca/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/robo-pela-peca/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/robo-pela-peca/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/robo-pela-peca/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.c-base{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 8px}
+.cb-robo{position:relative;width:170px;height:92px}
+.cb-corpo{position:absolute;left:10px;top:10px;width:150px;height:44px;border-radius:14px;background:var(--txt);opacity:.9}
+.cb-pata{position:absolute;top:50px;width:10px;height:40px;border-radius:5px;background:var(--mut)}
+.cb-pata.p1{left:22px}.cb-pata.p2{left:48px}.cb-pata.p3{left:112px}.cb-pata.p4{left:138px}
+.cb-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cb-tags span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem}
+.cb-tags span.on{border-color:var(--amb)}
+.c-peca{display:flex;flex-direction:column;gap:14px;padding:18px 8px}
+.cp-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cp-base{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700}
+.cp-mais{border:1px dashed var(--amb);border-radius:10px;padding:8px 12px;transform:translateX(-14px)}
+.cp-mais.on{transform:none}
+.cp-igual{font-family:Sora,sans-serif;font-weight:800;color:var(--amb)}
+.cp-nota{margin:4px 0 0;color:var(--mut);font-size:.9rem}
+.c-prova{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 6px}
+.cv-col{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px}
+.cv-tit{margin:0 0 2px;font-family:Sora,sans-serif;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+.cv-item{border-radius:8px;padding:6px 8px;font-size:.85rem;background:var(--bg2);transform:translateY(8px)}
+.cv-item.on{transform:none}
+.cv-nao .cv-item{text-decoration:line-through;text-decoration-color:var(--mut)}
+.cv-nota{grid-column:1/-1;margin:0;color:var(--mut);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🦾 Robots by Their Tools</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">3 questions</a><a href="#importantes">Key questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Robô pela peça</span> <span class="esp">Swap the part, change what it can do</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">A jet made a robot swim.</span> <span class="l">The part gave it a skill.</span> <span class="l">Learn what to look for.</span></span>
+</h1>
+<p class="lead">A tail from another manufacturer weighed less than 2.2 pounds and made a roughly 112-pound robot dog swim. You’d miss that if you looked at the robot alone. Robô pela peça is a free kit with three questions, a ready-to-use worksheet, and a prompt for the AI. You’ll learn what each part changes and how to tell what’s been proven from what’s still a promise.</p>
+</div>
+<figure class="f2"><img alt="Robô pela peça banner showing a black robot dog swimming with a jet on its tail" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#video">Watch the video</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It’s free. You only need a browser to read it. Any AI chatbot can help you fill out the worksheet.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Includes a completed example featuring the Vision 60 robot dog. The numbers were checked on December 16, 2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The worksheet program passes 9 out of 9 automated tests.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Robot hand holding a metal gear" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You see a robot in a video and want to know what it can really do without buying into the hype.</strong> This free kit gives you three things:</p>
+<ul class="tres-j">
+<li>a one-page checklist with 3 questions about the base, the attachment, and the proof;</li>
+<li>a ready-to-use prompt. Paste it into your AI, describe the video, and get a robot fact sheet;</li>
+<li>a program that checks the fact sheet and flags claims without proof.</li>
+</ul>
+<p class="mut">You can read and use the checklist without installing anything. The program is optional and runs on your computer.</p>
+<h2 style="margin-top:44px">What does it mean to look at the robot’s attachment?</h2>
+<p class="sub">Many robots have a base that moves around. What they can do depends on what you attach to it. In the kit’s example, the Vision 60 robot dog walks over rough terrain. With a jet-powered tail attached to the back, it swims. With an arm mounted on top, it opens doors. The same robot does different jobs when you swap the attachment.</p>
+
+<p class="analogia"><b>Like in everyday life:</b> think of a drill. A drill bit makes holes. A screwdriver bit drives screws. A sanding attachment smooths surfaces. When you swap the attachment, you wouldn’t say the drill “learned” to sand.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Phone on a table showing a robot dog walking on grass" class="quem-img" height="507" loading="lazy" src="../assets/quem-curioso.jpg" width="760"/>
+<h3>You watch robot videos on your phone</h3>
+<p>You see a robot swim, climb stairs, or open a door. You want to know what it can really do, what takes an attachment, and what’s just hype in the caption.</p>
+<p class="usa">Use the 3 questions</p></article>
+<article class="pub"><img alt="Workbench with a small four-legged robot and parts that attach to it" class="quem-img" height="507" loading="lazy" src="../assets/quem-ensina.jpg" width="760"/>
+<h3>You teach or study technology</h3>
+<p>You want a simple way to show in class how attachments change what a robot can do. You want a real example with verified numbers.</p>
+<p class="usa">Use the ready-to-use example and checklist</p></article>
+<article class="pub"><img alt="Table with a microphone, a phone, and a white robot dog model" class="quem-img" height="507" loading="lazy" src="../assets/quem-conta.jpg" width="760"/>
+<h3>You share tech news</h3>
+<p>You might share it in the family group chat, at work, or on a channel. Before you pass it along, you want to know what you can say for sure and what’s still unconfirmed.</p>
+<p class="usa">Use the ready-to-use prompt and the program that creates the fact sheet</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner with six cards: the base robot, the attachment, what it adds, proof or promise, the fact sheet, and the ready-to-use prompt" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>From video to robot fact sheet in 3 steps</h2>
+<p class="sub">You do step 1. The AI puts together the fact sheet. You can use the program to check which claims lack proof.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You describe the robot you saw</h3></header>
+<div class="quem"><span class="tag">You</span><p>Paste the ready-to-use prompt into your AI. Below it, describe what the video shows or paste the article text. Include the robot, its attachments, and what people say it can do.</p></div>
+<p class="porque"><span>Why</span> The AI can only organize what you give it. The more precise your description, the better the fact sheet.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>The AI builds a three-part fact sheet</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>It lists the base robot (the robot without attachments) and each attachment with what it lets the robot do. It labels each claim “shown in real footage,” “manufacturer data,” or “just a promise.” Anything it can’t confirm goes on the “leave out” list.</p></div>
+<p class="porque"><span>Why</span> The prompt tells the AI never to make up numbers. When it doesn’t know, it writes “I don’t know.”</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>You see what you can say for sure</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>If you saved the fact sheet as a file, the program checks it. It lists each attachment, compares its weight with the robot’s, and flags promises without proof and attachments without a source.</p></div>
+<div class="quem"><span class="tag">You</span><p>Repeat only what’s proven. Describe the rest as “not yet confirmed.”</p></div>
+<p class="porque"><span>Why</span> You decide what to say with the list of proven claims in front of you.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 3 questions</p>
+<h2>The base, the attachment, and the proof: what each question reveals</h2>
+<p class="sub">Each animation uses the kit’s example: the Vision 60 robot dog, the jet tail, and the back-mounted arm.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>The base with nothing attached</span><button data-btn="" type="button">Pause</button></div>
+<div class="c-base">
+<div class="cb-robo" data-at="1"><span class="cb-corpo"></span><span class="cb-pata p1"></span><span class="cb-pata p2"></span><span class="cb-pata p3"></span><span class="cb-pata p4"></span></div>
+<div class="cb-tags"><span data-at="2">walks over rough terrain</span><span data-at="3">about 51 kg</span><span data-at="4">IP67: withstands dust and brief submersion</span></div>
+</div></div>
+<div class="jl-txt">
+<p class="num">Question 1</p>
+<h3>What is the base?</h3>
+<p class="bom">What the robot can do with nothing attached, and how much it weighs.</p>
+<p>The base in this example is the Vision 60, a four-legged robot dog built to walk over rough terrain. It weighs about 51 kg. Its IP67 rating means it can withstand dust and brief submersion in water. The base gives you a starting point. Anything extra comes from an attachment.</p>
+<p class="analogia">Like in everyday life: before praising the photo, you ask what phone took it. Then you check whether it had an add-on lens.</p>
+<ul class="chips"><li>what it can do on its own</li><li>how much it weighs</li><li>where the data comes from</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Each attachment adds a new function</span><button data-btn="" type="button">Pause</button></div>
+<div class="c-peca">
+<div class="cp-linha"><span class="cp-base">robot</span><span class="cp-mais" data-at="1">+ jet tail</span><span class="cp-igual" data-at="2">= swims</span></div>
+<div class="cp-linha"><span class="cp-base">robot</span><span class="cp-mais" data-at="3">+ back-mounted arm</span><span class="cp-igual" data-at="4">= opens a door</span></div>
+<p class="cp-nota" data-at="5">same robot, a new function with each attachment</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Question 2</p>
+<h3>What’s attached, and what does it add?</h3>
+<p class="bom">Each attachment adds a new function.</p>
+<p>The jet tail comes from a different manufacturer and weighs 0.9 kg without the battery. That’s less than 2% of the robot’s weight. In the water, the robot tucks in its legs and steers with the jet. It can swim at up to 3 knots, or about 5.5 km/h. A video shows the back-mounted arm opening a door and moving a box. If another company made the attachment, that company added the new function.</p>
+<p class="analogia">Like in everyday life: think of a trailer hitch. Add one to the same car and it can tow a trailer.</p>
+<ul class="chips"><li>the attachment</li><li>the new function</li><li>who makes it</li><li>how its weight compares to the robot’s</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="6"><div class="ctl"><span>Tell proof from promises</span><button data-btn="" type="button">Pause</button></div>
+<div class="c-prova">
+<div class="cv-col"><p class="cv-tit">Supported</p><span class="cv-item" data-at="1">swims at up to 3 knots</span><span class="cv-item" data-at="2">opens a door in the video</span></div>
+<div class="cv-col cv-nao"><p class="cv-tit">Unconfirmed</p><span class="cv-item" data-at="3">does the arm work on its own?</span><span class="cv-item" data-at="4">how far the arm reaches and how much it can lift</span><span class="cv-item" data-at="5">battery life in the water</span></div>
+<p class="cv-nota" data-at="6">leave out claims without proof</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Question 3</p>
+<h3>Is it proof or a promise?</h3>
+<p class="bom">Only repeat claims backed by actual footage or data from the manufacturer.</p>
+<p>The jet tail manufacturer published the speed in water. Actual footage shows the arm opening a door. It’s unclear whether the arm works on its own or someone controls it, so leave that claim out. Leave out figures without a source, too, such as how far the arm can reach.</p>
+<p class="analogia">Like in everyday life: a car ad says it “gets 20 km per liter.” You trust the claim more when you see the test results from the people who measured it.</p>
+<ul class="chips"><li>shown in actual footage</li><li>manufacturer data</li><li>just a promise</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>The base</th><th>The attachment</th><th>The proof</th></tr></thead>
+<tbody>
+<tr><th>Question</th><td>what can the robot do with nothing attached?</td><td>what does this attachment add?</td><td>who showed or measured it?</td></tr>
+<tr><th>In the example</th><td>a robot dog that weighs about 51 kg and walks over rough terrain</td><td>0.9 kg jet tail for swimming, arm for opening a door</td><td>speed from the manufacturer, door opening shown in actual footage, independent arm operation unconfirmed</td></tr>
+<tr><th>What you learn</th><td>where to start</td><td>where each function comes from</td><td>what you can repeat without overstating it</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Two questions before you share the video</h2>
+<div class="questao">
+<h3 class="q-tit">1Is it new?</h3>
+<p class="sub">Sometimes. The robot dog with the swimming tail was first shown in 2022. Robot videos can resurface years later with captions like "just released."</p>
+<div class="duas">
+<div class="bloco">
+<h3>What the caption usually says</h3>
+<p>"New robot," "just released," "the military already uses it." No date or mention of who made it.</p>
+</div>
+<div class="bloco">
+<h3>What the fact sheet asks for</h3>
+<p>When it was first shown and where that information came from. The sample fact sheet lists the date it was checked (December 16, 2026) and the year it was first shown (2022).</p>
+<p class="medido">If you have no date, write "date unconfirmed."</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> An old news story pops up again in the family group chat. The story may be true, but it didn’t happen today.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2Does the robot do this on its own?</h3>
+<p class="sub">It depends on the part, and the video rarely tells you. In this example, the answer varies by part.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What’s confirmed</h3>
+<ul class="lista sim">
+<li><div><strong>The jet-powered tail</strong><span>can swim on its own or by remote control, according to the manufacturer.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What’s still unclear</h3>
+<ul class="lista">
+<li><div><strong>The arm on the robot’s back</strong><span>opens a door and handles a box in the video. Who’s controlling it is unclear.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> A remote-controlled car looks like it’s steering around obstacles on its own. Off camera, someone’s holding the remote.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you start</p>
+<h2>What you need and what the kit doesn’t promise</h2>
+<p class="sub"><strong>Just here to read?</strong> The 3 questions on this page are all you need. The rest is for anyone who wants a completed worksheet.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>An AI chatbot.</strong><span>Use Claude, ChatGPT, or Gemini on a free or paid plan. The AI creates the worksheet from your prompt.</span></div></li>
+<li><div><strong>For the optional worksheet program, a computer with Python 3.8 or later.</strong><span>Python is the language the program is written in. It usually comes preinstalled on Linux and Mac computers. The program was tested on Linux with Python 3.12 on December 16, 2026.</span></div></li>
+<li><div><strong>That’s all.</strong><span>The kit is free. It requires no account or paid service.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the kit doesn’t promise</h3>
+<ul class="lista">
+<li><div><strong>To tell if the video was doctored.</strong><span>The kit organizes your observations. It doesn’t analyze the footage.</span></div></li>
+<li><div><strong>To get every detail right.</strong><span>The worksheet depends on what you describe. Check the numbers with whoever built the robot.</span></div></li>
+<li><div><strong>To cover military or weapons use.</strong><span>The kit focuses on how each part works.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>Get started by pasting this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open your AI chat (Claude, ChatGPT, or Gemini).</p></li>
+<li><p>Paste the prompt. At the end, describe the robot video or paste the text of the news article.</p></li>
+<li><p>Read the report to see what you can say for sure and what was left out.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This prompt is for the AI. Just copy it and fill in the last line.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy prompt</span></button>
+</div>
+<pre id="pedidoTxt">I saw a robot in a video and want to know what it can actually do. Write a report in three parts.
+1. THE BASE ROBOT: Describe the robot with nothing attached. Say what it can do on its own and how much it weighs if you know.
+2. THE ATTACHMENTS: List everything attached to the robot (tail, arm, camera, gripper, sensor). For each attachment, say what it adds, whether it comes from the robot's manufacturer or another company, and how much it weighs if you know. Say who controls it: the robot on its own, a person using a remote control, or "unconfirmed".
+3. PROOF OR PROMISE: Label each attachment "shown in real footage", "reported by the manufacturer", or "just a promise".
+At the end, list anything you left out because you couldn't verify it. Include the date the robot was introduced if you know it.
+Don't make up numbers. If you don't know, write "I don't know".
+The video or news article: </pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to understand the robot?</h3><p class="mut">Read the 3 questions on this page and the kit's checklist. You can do this without AI or a program.</p></div>
+<div class="bloco"><h3>Where can you download the kit?</h3><p class="mut">The kit comes with three text files and a small program. There's no installer. Find it at <a href="https://github.com/inematds/robo-pela-peca" target="_blank" rel="noopener">github.com/inematds/robo-pela-peca</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The <a href="https://github.com/inematds/robo-pela-peca/blob/main/README.en.md" target="_blank" rel="noopener">README</a> has the commands for the program that creates the report, along with the tests.</p></div>
+</div>
+</div></div></section>
+
+<!-- VIDEO: explicavideo robo-pela-peca -->
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>The numbers in this example and where they come from</h2>
+<div class="numeros">
+<div class="numero"><b>51 kg</b><span>is about how much the Vision 60 robot dog used in this example weighs. The robot maker published this figure.</span></div>
+<div class="numero"><b>0.9 kg</b><span>is how much the jet tail weighs without its battery. That's less than 2% of the robot's weight. The tail maker published this figure.</span></div>
+<div class="numero"><b>3 knots</b><span>is the robot's top speed in water with the tail attached, about 5.5 km/h. The tail maker published this figure.</span></div>
+<div class="numero"><b>9 out of 9</b><span>automated tests for the form program passed on December 16, 2026. They covered a valid example, weight as a percentage, an arm without the words "acts on its own," decimal commas and points by language, a claim without evidence, missing fields, incorrect values, strict mode, and an invalid form.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">The figures were checked against the manufacturers' public pages on December 16, 2026 (robot maker's page: <a href="https://www.ghostrobotics.io/vision-60" target="_blank" rel="noopener">ghostrobotics.io/vision-60</a>). INEMA did not measure the robot. The tests are in the kit's tests folder.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you get started</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. All you need are the 3 questions and the ready-to-use prompt. The program is optional. Use it if you want to check a saved copy of the worksheet.</p></details>
+<details><summary>Does it cost anything?</summary><p>No. The kit is free and open. You can use a free AI chatbot.</p></details>
+<details><summary>Does this work for other robots?</summary><p>Yes. The questions work for any robot, from four-legged and wheeled robots to humanoids, factory arms, and drones. Just swap in the robot you saw.</p></details>
+<details><summary>Why use the Vision 60 as the example?</summary><p>It shows what the same robot can do with different attachments. It swims with a jet-powered tail and opens doors with an arm mounted on its back. The maker also publishes its specs.</p></details>
+<details><summary>Can the AI make up facts?</summary><p>Yes. That’s why the prompt tells the AI to say “I don’t know” and flag claims as “just a promise.” Check the numbers on the robot maker’s website before repeating them.</p></details>
+<details><summary>What is IP67?</summary><p>It’s a protection rating. The 6 means the device keeps dust out, and the 7 means it can handle being underwater for a short time. In this example, the tail lets the robot swim for longer periods.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What part would you add to a robot, and what would it do?</h2>
+<p>The Robot by the Part kit is free to use online at inema.club.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="https://github.com/inematds/robo-pela-peca/blob/main/kit/checklist.md" target="_blank" rel="noopener">Checklist</a> · <a href="https://github.com/inematds/robo-pela-peca/blob/main/kit/exemplos/vision60.json" target="_blank" rel="noopener">Example spec sheet</a> · <a href="https://github.com/inematds/robo-pela-peca" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Robots by Their Tools · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/robo-pela-peca" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='robo-pela-peca-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

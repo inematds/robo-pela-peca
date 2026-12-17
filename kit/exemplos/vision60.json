@@ -1,0 +1,34 @@
+{
+  "robo": "Vision 60 (cão robô de quatro patas, apresentado com a cauda de nado em 2022)",
+  "conferido_em": "2026-12-16",
+  "base": {
+    "o_que_faz": "anda em terreno difícil; protegido contra poeira e contra mergulho curto (classe IP67)",
+    "peso_kg": 51,
+    "fonte": "https://www.ghostrobotics.io/vision-60"
+  },
+  "pecas": [
+    {
+      "nome": "cauda com jato de água",
+      "funcao_nova": "nadar: na água recolhe as patas e o jato vira o leme, até 3 nós (cerca de 5,5 km/h)",
+      "peso_kg": 0.9,
+      "obs": "0,9 kg sem a bateria",
+      "fabricante_diferente": true,
+      "prova": ["fabricante", "video_real"],
+      "controle": "autonomo_ou_remoto",
+      "fonte": "dados publicados pelo fabricante da cauda, conferidos em 16/12/2026"
+    },
+    {
+      "nome": "braço nas costas",
+      "funcao_nova": "pegar e mexer: o vídeo mostra o braço abrindo uma porta e mexendo numa caixa",
+      "peso_kg": null,
+      "prova": "video_real",
+      "controle": "nao_confirmado",
+      "fonte": "vídeo real de demonstração do braço"
+    }
+  ],
+  "fora": [
+    "alcance do braço e carga que ele levanta (não confirmados)",
+    "andar de cabeça para baixo (não confirmado)",
+    "tempo de bateria na água (não confirmado)"
+  ]
+}
