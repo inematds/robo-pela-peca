@@ -1,12 +1,12 @@
-# 🦾 El robot, pieza por pieza
+# 🦾 El robot según la pieza
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![El robot, pieza por pieza](guia/assets/banner-es.jpg)](https://inematds.github.io/robo-pela-peca/guia/es/)
+[![El robot según la pieza](guia/assets/banner-es.jpg)](https://inematds.github.io/robo-pela-peca/guia/es/)
 
 ## Qué es
 
-El robot, pieza por pieza es un kit gratis para entender qué hace realmente un robot al mirar qué piezas lleva incorporadas. Sirve para quienes ven videos de robots en el celular, enseñan tecnología o comparten novedades y quieren distinguir lo que está comprobado de lo que es solo una promesa. Incluye tres preguntas en una lista de verificación, una solicitud lista para que tu IA arme la ficha del robot y un programa pequeño que verifica la ficha. Para leer el kit basta con un navegador. Usar el programa es opcional.
+El robot según la pieza es un kit gratis para entender qué hace realmente un robot al mirar qué piezas lleva incorporadas. Sirve para quienes ven videos de robots en el celular, enseñan tecnología o comparten novedades y quieren distinguir lo que está comprobado de lo que es solo una promesa. Incluye tres preguntas en una lista de verificación, una solicitud lista para que tu IA arme la ficha del robot y un programa pequeño que verifica la ficha. Para leer el kit basta con un navegador. Usar el programa es opcional.
 
 ## 📖 Guía de uso
 

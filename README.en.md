@@ -1,12 +1,12 @@
-# 🦾 Robots by Their Parts
+# 🦾 Robots by Attachment
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Robots by Their Parts](guia/assets/banner-en.jpg)](https://inematds.github.io/robo-pela-peca/guia/en/)
+[![Robots by Attachment](guia/assets/banner-en.jpg)](https://inematds.github.io/robo-pela-peca/guia/en/)
 
 ## What it is
 
-Robots by Their Parts is a free kit for understanding what a robot can actually do by looking at its attachments. It’s for anyone who watches robot videos on their phone, teaches technology, or shares tech news and wants to tell proven capabilities from promises. It includes a three-question checklist, a ready-to-use prompt for your AI to create a robot profile, and a small program that checks the profile. You only need a browser to read the guide. The program is optional.
+Robots by Attachment is a free kit for understanding what a robot can actually do by looking at its attachments. It’s for anyone who watches robot videos on their phone, teaches technology, or shares tech news and wants to tell proven capabilities from promises. It includes a three-question checklist, a ready-to-use prompt for your AI to create a robot profile, and a small program that checks the profile. You only need a browser to read the guide. The program is optional.
 
 ## 📖 User guide
 
