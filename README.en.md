@@ -38,6 +38,8 @@ Video or news article:
 
 ## What’s in the kit
 
+This kit helps you understand what a robot in a video can really do by looking at its attachment and separating what’s backed by proof from what’s just a promise.
+
 | File | Purpose |
 |---|---|
 | `kit/checklist.md` | The 3 questions on one page, covering the base robot, the attachment, and the evidence |

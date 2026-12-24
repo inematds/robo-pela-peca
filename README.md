@@ -38,6 +38,8 @@ O vídeo ou a notícia:
 
 ## O que vem no kit
 
+Este kit serve para você entender o que um robô de vídeo faz de verdade, olhando a peça presa nele e separando o que tem prova do que é só promessa.
+
 | Arquivo | Para quê |
 |---|---|
 | `kit/checklist.md` | as 3 perguntas (a base, a peça, a prova) numa página |

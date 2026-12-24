@@ -38,6 +38,8 @@ El video o la noticia:
 
 ## Qué incluye el kit
 
+Este kit te ayuda a entender qué hace de verdad el robot que ves en un video, fijándote en la pieza que lleva acoplada y separando lo que tiene pruebas de lo que es solo una promesa.
+
 | Archivo | Para qué sirve |
 |---|---|
 | `kit/checklist.md` | Reúne las 3 preguntas (la base, la pieza y la prueba) en una página |
