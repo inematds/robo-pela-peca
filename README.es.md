@@ -36,6 +36,13 @@ Al final, repite la ficha en JSON siguiendo este modelo (cambia los valores; en 
 El video o la noticia:
 ```
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y la lista de verificación funciona sin IA. Para que la IA cree la ficha, usas una IA con la que puedas conversar, en la versión gratuita o con la suscripción que ya tienes. El kit no cobra por uso.
+
+- **🧠 IA:** Lee la instrucción lista para usar con tu descripción del video y crea la ficha del robot. Cada conversación cuenta en el límite de tu plan, gratuito o de pago.
+- **⚙️ Programa, sin IA:** El programa de la ficha funciona en tu computadora, con Python 3.8 o una versión más reciente. Revisa la ficha y te avisa si hay promesas sin pruebas, sin usar IA ni internet.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a entender qué hace de verdad el robot que ves en un video, fijándote en la pieza que lleva acoplada y separando lo que tiene pruebas de lo que es solo una promesa.

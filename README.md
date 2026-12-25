@@ -36,6 +36,13 @@ No fim, repita a ficha em JSON, neste modelo (troque os valores; em "prova" use 
 O vídeo ou a notícia:
 ```
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o checklist funciona sem IA. Para a IA montar a ficha, você usa uma IA de conversa, na versão grátis ou na assinatura que já tem. O kit não cobra por uso.
+
+- **🧠 IA:** Lê o pedido pronto com a sua descrição do vídeo e monta a ficha do robô. Cada conversa conta no limite do seu plano, grátis ou pago.
+- **⚙️ Programa, sem IA:** O programa da ficha roda no seu computador, com Python 3.8 ou mais novo. Confere a ficha e avisa promessa sem prova, sem usar IA nem internet.
+
 ## O que vem no kit
 
 Este kit serve para você entender o que um robô de vídeo faz de verdade, olhando a peça presa nele e separando o que tem prova do que é só promessa.

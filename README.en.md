@@ -36,6 +36,13 @@ At the end, repeat the record in JSON using this template (replace the values; f
 Video or news article:
 ```
 
+## How much it costs
+
+The guide and the kit are free, and the checklist works without AI. To have the AI build the fact sheet, you use an AI chatbot, either the free version or the subscription you already have. The kit doesn't charge for use.
+
+- **🧠 AI:** Reads the ready-to-use prompt with your description of the video and builds the robot fact sheet. Each conversation counts toward your plan's limit, free or paid.
+- **⚙️ Software, no AI:** The fact sheet program runs on your computer, with Python 3.8 or later. It checks the fact sheet and flags claims without proof, without using AI or the internet.
+
 ## What’s in the kit
 
 This kit helps you understand what a robot in a video can really do by looking at its attachment and separating what’s backed by proof from what’s just a promise.
