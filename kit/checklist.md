@@ -1,6 +1,6 @@
 # Checklist: as 3 perguntas para ler qualquer robô
 
-Use quando um vídeo de robô aparecer no seu celular.
+Use quando um vídeo de robô aparecer no seu celular. Não sabe se o vídeo é real? Comece pelo `kit/video-real.md`.
 
 ## 1. Qual é a base?
 - [ ] O que o robô faz sem nada preso (anda, rola, voa)?
