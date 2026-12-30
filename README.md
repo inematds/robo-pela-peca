@@ -14,6 +14,8 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/robo-pela-
 
 🎬 Vídeo: [Cão robô militar nada com um jato no lugar do rabo](https://www.youtube.com/watch?v=-rxUbPHwrpg)
 
+🎬 Vídeo: [Este robô de seis tentáculos existe mesmo?](https://www.youtube.com/watch?v=S7nvLlrzMls)
+
 ## O exemplo do kit
 
 O cão robô Vision 60 (apresentado com a cauda de nado em 2022) pesa cerca de 51 kg e anda em terreno difícil.
@@ -50,6 +52,7 @@ Este kit serve para você entender o que um robô de vídeo faz de verdade, olha
 | Arquivo | Para quê |
 |---|---|
 | `kit/checklist.md` | as 3 perguntas (a base, a peça, a prova) numa página |
+| `kit/video-real.md` | 3 coisas para conferir antes de compartilhar o vídeo de um robô, com um caso de origem não confirmada |
 | `kit/pedido.md` | o pedido pronto para a IA, com instruções |
 | `kit/exemplos/vision60.json` | a ficha do exemplo, só com dados conferidos |
 | `kit/ficha.py` | o programa que confere uma ficha e avisa promessa sem prova |
@@ -100,6 +103,7 @@ prova e sem fonte, campos obrigatórios, valores errados, modo estrito e ficha i
 
 | # | Passo | Comando | Quem |
 |---|---|---|---|
+| 0 | Ver se dá para confiar no vídeo: quem fez, o que está escrito na cena, seguir uma parte | `kit/video-real.md` | 🧠 você |
 | 1 | Ver o robô no vídeo e anotar base, peças e o que dizem que ele faz | — | 🧠 você |
 | 2 | Colar o pedido na IA com a descrição do vídeo | `kit/pedido.md` | 🧠 você + IA de conversa |
 | 3 | (Opcional) Salvar a ficha em JSON e conferir | `python3 kit/ficha.py sua-ficha.json` | ⚙️ programa |

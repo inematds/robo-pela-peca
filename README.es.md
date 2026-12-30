@@ -14,6 +14,8 @@ Guía completa (página de presentación y paso a paso) en **https://inematds.gi
 
 🎬 [Un perro robot militar nada con un propulsor a chorro en lugar de cola](https://www.youtube.com/watch?v=-rxUbPHwrpg)
 
+🎬 [¿Este robot de seis tentáculos existe de verdad?](https://www.youtube.com/watch?v=S7nvLlrzMls) (Short, en portugués)
+
 ## El ejemplo del kit
 
 El perro robot Vision 60 (presentado con la cola para nadar en 2022) pesa unos 51 kg y camina por terrenos difíciles.
@@ -50,6 +52,7 @@ Este kit te ayuda a entender qué hace de verdad el robot que ves en un video, f
 | Archivo | Para qué sirve |
 |---|---|
 | `kit/checklist.md` | Reúne las 3 preguntas (la base, la pieza y la prueba) en una página |
+| `kit/video-real.md` | 3 cosas para revisar antes de compartir el video de un robot, con un caso de origen no confirmado (en portugués) |
 | `kit/pedido.md` | Contiene la solicitud lista para usar con la IA, con instrucciones |
 | `kit/exemplos/vision60.json` | Contiene la ficha del ejemplo, con datos verificados |
 | `kit/ficha.py` | Verifica una ficha y avisa si hay promesas sin pruebas |
@@ -99,6 +102,7 @@ Un ejemplo válido, el peso de la pieza como % del peso del robot, el aviso «no
 
 | # | Paso | Comando | Quién |
 |---|---|---|---|
+| 0 | Ver si se puede confiar en el video: quién lo hizo, qué está escrito en la escena, seguir una parte | `kit/video-real.md` | 🧠 tú |
 | 1 | Ver el robot en el video y anotar la base, las piezas y lo que dicen que hace | — | 🧠 tú |
 | 2 | Pegar la solicitud en la IA junto con la descripción del video | `kit/pedido.md` | 🧠 tú + IA conversacional |
 | 3 | (Opcional) Guardar la ficha en JSON y verificarla | `python3 kit/ficha.py sua-ficha.json` | ⚙️ programa |

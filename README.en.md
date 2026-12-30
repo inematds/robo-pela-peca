@@ -14,6 +14,8 @@ Full guide with a step-by-step walkthrough at **https://inematds.github.io/robo-
 
 🎬 [Military robot dog swims with a jet in place of its tail](https://www.youtube.com/watch?v=-rxUbPHwrpg)
 
+🎬 [Does this six-tentacle robot really exist?](https://www.youtube.com/watch?v=S7nvLlrzMls) (Short, in Portuguese)
+
 ## The example in the kit
 
 The Vision 60 robot dog was shown with its swimming tail in 2022. It weighs about 51 kg and can walk over rough terrain.
@@ -50,6 +52,7 @@ This kit helps you understand what a robot in a video can really do by looking a
 | File | Purpose |
 |---|---|
 | `kit/checklist.md` | The 3 questions on one page, covering the base robot, the attachment, and the evidence |
+| `kit/video-real.md` | 3 things to check before sharing a video of a robot, with a case of unconfirmed origin (in Portuguese) |
 | `kit/pedido.md` | A ready-to-use AI prompt with instructions |
 | `kit/exemplos/vision60.json` | The example profile, with verified data only |
 | `kit/ficha.py` | The program that checks a profile and flags promises without evidence |
@@ -99,6 +102,7 @@ The tests cover a valid example, attachment weight as a percentage of the robot�
 
 | # | Step | Command | Who |
 |---|---|---|---|
+| 0 | Check whether you can trust the video: who made it, what is written in the scene, follow one part | `kit/video-real.md` | 🧠 you |
 | 1 | Watch the robot in the video and note the base robot, its attachments, and what people claim it can do | — | 🧠 You |
 | 2 | Paste the prompt into your AI chat along with a description of the video | `kit/pedido.md` | 🧠 You + AI chat |
 | 3 | (Optional) Save the profile as JSON and check it | `python3 kit/ficha.py sua-ficha.json` | ⚙️ Program |
