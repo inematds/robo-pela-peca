@@ -14,7 +14,7 @@ Use antes das 3 perguntas do `checklist.md`. Ele não diz se o vídeo é real ou
 
 ## 3. Uma parte do robô continua a mesma?
 - [ ] Escolha UMA perna, um braço ou uma roda e siga só ela, devagar ou quadro a quadro.
-- [ ] Como ver devagar: no YouTube, escolha a velocidade 0,25x (no computador, pause e use as teclas `,` e `.` para voltar e avançar um quadro). Em outro aplicativo, grave a tela do celular e arraste a barra do vídeo aos poucos, na galeria.
+- [ ] Como ver devagar: no YouTube, escolha a velocidade 0,25x (no computador, pause e use as teclas `,` e `.` para voltar e avançar um quadro). Se não houver essa opção, grave a tela do celular e arraste a barra do vídeo aos poucos, na galeria.
 - [ ] Ela some, se mistura com outra ou muda de tamanho?
 - [ ] Cuidado: borrão de movimento e partes que se cruzam também acontecem em vídeo filmado. Sozinhos, não decidem nada.
 
@@ -28,7 +28,7 @@ Um vídeo que circula mostra um robô de seis tentáculos num galpão. Ele sobe 
 | O que conferir | O que apareceu |
 |---|---|
 | Quem fez? | não achamos empresa, universidade nem artigo assinando as imagens |
-| O que está escrito? | uma caixa traz a etiqueta "HX-6 LAB P7"; buscamos "HX-6" e não achamos robô com esse nome |
+| O que está escrito? | numa caixa está escrito "HX-6 LAB P7", o que não confirma o nome do robô; buscamos a inscrição inteira e só "HX-6", e não achamos nenhum robô ligado a elas |
 | Uma perna continua a mesma? | as pernas se cruzam e há borrão: não dá para ver com clareza se alguma some ou se mistura |
 
 **Resultado: origem não confirmada.** Não dá para dizer que é real nem que é falso.
